@@ -1,0 +1,93 @@
+/* -------------------------------------
+   CHART STYLES
+-------------------------------------- */
+
+/* Core chart container */
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 400px;     /* safe minimum for all devices */
+  max-height: 480px;     /* desktop */
+  height: auto;          /* expand naturally */
+  overflow: visible;     /* prevents clipping of chart */
+  padding: 0.75rem 0;    /* space top & bottom */
+}
+
+/* Canvas adaptability */
+canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;  /* maintains clean proportion */
+  display: block;
+  max-height: 480px;
+  overflow: visible;
+}
+
+/* Fade-in & slide-up animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-container {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 0.8s ease-out forwards;
+}
+
+/* -------------------------------------
+   RESPONSIVE REFINEMENT
+-------------------------------------- */
+
+/* Extra large desktop (≥1536px) */
+@media (min-width: 1536px) {
+  .chart-container {
+    min-height: 460px;
+    max-height: 520px;
+  }
+  canvas {
+    max-height: 520px;
+  }
+}
+
+/* Standard desktop (≥1024px and <1536px) */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .chart-container {
+    min-height: 420px;
+    max-height: 480px;
+  }
+}
+
+/* Tablet (≥768px and <1024px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chart-container {
+    min-height: 360px;
+    max-height: 420px;
+  }
+}
+
+/* Large mobile (≥480px and <768px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  .chart-container {
+    min-height: 320px;
+    max-height: 380px;
+  }
+}
+
+/* Small mobile (<480px) */
+@media (max-width: 479px) {
+  .chart-container {
+    min-height: 300px;
+    max-height: none;
+    padding: 0.5rem 0.25rem;
+  }
+  canvas {
+    aspect-ratio: 4 / 3; /* slightly taller for small screens */
+  }
+}
